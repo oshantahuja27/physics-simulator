@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>physics simulator</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>physics simulator</h1>
+      <p id="info"></p>
+    </header>
+    <main>
+      <canvas id="stage" width="960" height="560"></canvas>
+      <aside>
+        <label class="row">scene <select id="scene"></select></label>
+        <div class="buttons">
+          <button id="pause">pause</button>
+          <button id="next">step</button>
+          <button id="reset">reset</button>
+        </div>
+
+        <fieldset>
+          <legend>tool</legend>
+          <label><input type="radio" name="tool" value="drag" checked /> drag</label>
+          <label><input type="radio" name="tool" value="ball" /> ball</label>
+          <label><input type="radio" name="tool" value="box" /> box</label>
+          <label><input type="radio" name="tool" value="shape" /> shape</label>
+          <label><input type="radio" name="tool" value="erase" /> erase</label>
+        </fieldset>
+
+        <fieldset class="sliders">
+          <legend>world</legend>
+          <label>gravity <output id="gravity-value"></output><input id="gravity" type="range" min="-900" max="2000" step="10" /></label>
+          <label>bounce <output id="bounce-value"></output><input id="bounce" type="range" min="0" max="1" step="0.01" /></label>
+          <label>friction <output id="friction-value"></output><input id="friction" type="range" min="0" max="1" step="0.01" /></label>
+          <label>air drag <output id="drag-value"></output><input id="drag" type="range" min="0" max="3" step="0.05" /></label>
+          <label>speed <output id="speed-value"></output><input id="speed" type="range" min="0.1" max="2" step="0.1" value="1" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>show</legend>
+          <label><input id="trails" type="checkbox" /> trails</label>
+          <label><input id="arrows" type="checkbox" /> velocity</label>
+          <label><input id="contacts" type="checkbox" /> contacts</label>
+        </fieldset>
+
+        <figure>
+          <figcaption>
+            energy <span class="total">total</span> <span class="kinetic">kinetic</span>
+            <span class="potential">potential</span>
+          </figcaption>
+          <canvas id="graph" width="260" height="90"></canvas>
+        </figure>
+        <p class="keys">space pause, . step, r reset</p>
+      </aside>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
